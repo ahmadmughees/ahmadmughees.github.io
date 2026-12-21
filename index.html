@@ -1,301 +1,1098 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!doctype html>
+<html lang="en">
 <head>
-	<meta  http-equiv="Content-Type" content="text/html; charset=utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=0" />
-	<link rel="stylesheet" type="text/css" href="webpage/bootstrap.min.css"/>
-    <script language="javascript" src="webpage/jquery.min.js"></script>
-	<script language="javascript" src="webpage/bootstrap.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Mughees Ahmad is a Senior Machine Learning Engineer building real-time computer vision systems for manufacturing and industrial automation.">
+  <meta property="og:title" content="Mughees Ahmad — Machine Learning Engineer">
+  <meta property="og:description" content="Computer vision, edge AI, and production machine learning for industry.">
+  <meta property="og:type" content="website">
+  <title>Mughees Ahmad — Machine Learning Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f7f2;
+      --surface: #fff;
+      --ink: #17211d;
+      --muted: #64716b;
+      --line: #dfe5df;
+      --green: #157357;
+      --green-dark: #105941;
+      --mint: #e5f1e9;
+      --amber: #e6a544;
+      --max-width: 1120px;
+      --radius: 18px;
+    }
 
-	<link rel="stylesheet" type="text/css" href="webpage/cssReset.css"/>
-	<title>Hafiz Mughees Ahmad</title>
-	<meta name="description" content="Personal website for Hafiz Mughees Ahmad. Mughees is currently working a Research Associate at Computer Vision Lab at Istanbul Medipol University, Turkey">
-	<meta name="keywords" content="mughees">
-	<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-156016426-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-  gtag('config', 'UA-156016426-1');
-</script>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
 
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--green-dark);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      z-index: 5;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: white;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 1px solid rgb(223 229 223 / 85%);
+      background: rgb(247 247 242 / 94%);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-size: 1.02rem;
+      font-weight: 750;
+      letter-spacing: -0.035em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 550;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-links .nav-contact {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(275px, 0.75fr);
+      align-items: center;
+      gap: clamp(40px, 8vw, 100px);
+      padding-block: clamp(64px, 10vw, 112px) 80px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 750;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 20px;
+      font-size: clamp(3rem, 7vw, 5.6rem);
+      font-weight: 720;
+      letter-spacing: -0.075em;
+      line-height: 0.99;
+    }
+
+    h1 span {
+      color: var(--green);
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      line-height: 1.75;
+    }
+
+    .hero-copy strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 0.93rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: var(--green);
+    }
+
+    .button-primary {
+      border-color: var(--green);
+      background: var(--green);
+      color: white;
+    }
+
+    .button-primary:hover {
+      border-color: var(--green-dark);
+      background: var(--green-dark);
+      color: white;
+    }
+
+    .portrait-card {
+      position: relative;
+      max-width: 340px;
+      justify-self: end;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: 0 24px 70px rgb(23 33 29 / 9%);
+      transform: rotate(2deg);
+    }
+
+    .portrait-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      border-radius: 15px;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    .portrait-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 4px 3px;
+      transform: rotate(-2deg);
+    }
+
+    .portrait-caption strong {
+      font-size: 0.95rem;
+    }
+
+    .portrait-caption span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .section {
+      padding-block: 74px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: 0.76rem;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.06em;
+      line-height: 1.12;
+    }
+
+    .section-intro {
+      max-width: 440px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .impact-card {
+      min-height: 148px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .impact-number {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--green);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 750;
+      letter-spacing: -0.065em;
+      line-height: 1.1;
+    }
+
+    .impact-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: minmax(150px, 0.33fr) minmax(0, 1fr);
+      gap: 32px;
+      padding: 27px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .timeline-item:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .timeline-date {
+      color: var(--muted);
+      font-size: 0.89rem;
+      font-weight: 600;
+    }
+
+    .timeline-content h3,
+    .education-card h3 {
+      margin-bottom: 4px;
+      font-size: 1.14rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .timeline-content .organization,
+    .education-card .organization {
+      margin-bottom: 12px;
+      color: var(--green);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .timeline-content ul {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding-left: 19px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .timeline-content li::marker {
+      color: var(--amber);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      display: flex;
+      min-height: 248px;
+      flex-direction: column;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 38px rgb(23 33 29 / 7%);
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .project-type {
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 750;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 13px;
+      font-size: 0.87rem;
+      font-weight: 650;
+    }
+
+    .project-card h3 {
+      margin-bottom: 9px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.25;
+    }
+
+    .project-card p {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .publication-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .publication {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 18px;
+      padding: 21px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .publication:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .publication-year {
+      padding-top: 2px;
+      color: var(--green);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .publication h3 {
+      margin-bottom: 5px;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .publication p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .education-card {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .education-card .organization {
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .education-card .education-date {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .skills-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skills-wrap--spaced {
+      margin-top: 16px;
+    }
+
+    .dissertation {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .skill-group {
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .skill-group h3 {
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 750;
+    }
+
+    .skill-group p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .awards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .awards li {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.87rem;
+    }
+
+    .contact-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: clamp(28px, 6vw, 52px);
+      border-radius: 24px;
+      background: var(--ink);
+      color: white;
+    }
+
+    .contact-panel .section-kicker {
+      color: #a9dec5;
+    }
+
+    .contact-panel h2 {
+      max-width: 590px;
+      margin-bottom: 12px;
+    }
+
+    .contact-panel p {
+      max-width: 560px;
+      margin-bottom: 0;
+      color: #c1ccc6;
+    }
+
+    .contact-panel .button {
+      flex: 0 0 auto;
+      border-color: #a9dec5;
+      background: #a9dec5;
+      color: var(--ink);
+    }
+
+    .contact-panel .button:hover {
+      border-color: white;
+      background: white;
+    }
+
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 30px;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--green);
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr) 250px;
+        gap: 34px;
+      }
+
+      .portrait-card {
+        max-width: 250px;
+      }
+
+      .impact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 620px) {
+      html {
+        scroll-padding-top: 76px;
+      }
+
+      .container {
+        width: min(100% - 36px, var(--max-width));
+      }
+
+      .nav {
+        min-height: 64px;
+        gap: 14px;
+      }
+
+      .brand {
+        font-size: 0.95rem;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links li:nth-child(2),
+      .nav-links li:nth-child(3) {
+        display: none;
+      }
+
+      .nav-links a {
+        font-size: 0.83rem;
+      }
+
+      .nav-links .nav-contact {
+        padding: 7px 12px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-block: 60px 58px;
+      }
+
+      h1 {
+        font-size: clamp(3.35rem, 15vw, 5rem);
+      }
+
+      .portrait-card {
+        width: min(72%, 290px);
+        justify-self: start;
+        margin-left: 10px;
+      }
+
+      .section {
+        padding-block: 56px;
+      }
+
+      .impact-grid {
+        gap: 10px;
+      }
+
+      .impact-card {
+        min-height: 132px;
+        padding: 17px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding-block: 22px;
+      }
+
+      .project-grid,
+      .education-grid,
+      .skills-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        min-height: 220px;
+        padding: 21px;
+      }
+
+      .publication {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 11px;
+      }
+
+      .contact-panel {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .site-footer {
+        align-items: start;
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<style type='text/css'>
-	body{
-		font-family:arial,"Microsoft YaHei",微软雅黑,宋体,Helvetica;
-		font-size:15px;
-	}
-	/*
-		div.content:
-			provide the content div in the middle
-	*/
-	body div.content{
-		/*width:1280px;*/
-		width:1000px;
-		margin:0 auto;
-		line-height:30px;
-	}
-	/*
-		header wrapper
-	*/
-	body div.header{
-		background-color:#2196F3;
-	}
-	body div.header > div.content{
-		padding:10px;
-	}
-	/*
-		footer1
-	*/
-	body div.footer1{
-		margin-top:30px;
-		background-color:#64B5F6;
-	}
-	/*
-		footer2
-	*/
-	body div.footer2{
-		background-color:#2196F3;
-	}
-	body div.footer > div.content{
-		padding:10px;
-	}
-	body div.footer1 > div.content{
-		padding:20px;
-		line-height:40px;
-		font-size:1.2em;
-	}
-	/*
-		utils css
-	*/
-	div.white-text{
-		color:white;
-	}
-	div.content > div.title{
-		padding:20px 0;
-		border-top:1px silver solid;
-		margin-top:30px;
-		font-size:2em;
-		font-weight:bold;
-	}
-	body a{
-		text-decoration:none;
-	}
-	div.content ul{
-		list-style: disc inside none;
-	}
-	div.content ol{
-		list-style: none inside none;
-	}
-	div.content li{
-		line-height:30px;
-		padding-bottom:5px;
-	}
-	div.content div.float-right{
-		float:right;
-	}
-</style>
-<!-- css for bio -->
-<style type="text/css">
-	/*
-		bio
-	*/
-	div.bio{
-		font-size:1.2em;
-	}
-	div.bio > div.left{
-		float:left;
-		width:250px;
-	}
-	div.bio > div.left > img.me{
-		max-height:260px;
-		margin:10px;
-		max-width:230px;
-		margin-top:20px;
-		margin-left:0px;
-	}
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top">Mughees Ahmad</a>
+      <ul class="nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#publications">Research</a></li>
+        <li><a class="nav-contact" href="#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+  </header>
 
-	div.bio > div.right{
-		margin:0 0 0 260px;
-		min-height:350px;
-	}
-	div.bio > div.right > div.line.name{
-		padding:15px 0;
-		line-height:40px;
-	}
-	div.bio > div.right > div.name > span.name,div.bio > div.right > div.name > span.chineseName{
-		font-size:2em;
-		font-weight:bold;
-	}
-	div.bio > div.right > div.name > span.chinesesName{
-		font-family:"Microsoft YaHei",微软雅黑,宋体,Helvetica,arial;
-	}
-	div.bio > div.right > div.name > span.misc{
-		font-size:1.5em;
-		font-weight:bold;
-	}
-	div.bio > div.right > div.line.school{
-		padding:5px 0;
-	}
+  <main id="main">
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Senior Machine Learning Engineer · Toronto, Canada</p>
+        <h1 id="hero-title">Hi, I’m <span>Mughees.</span></h1>
+        <p class="hero-copy">
+          I build <strong>computer vision systems that work in the real world</strong>—from
+          research prototypes to real-time products on edge and cloud. My work focuses on
+          manufacturing, industrial automation, and making machine learning useful at scale.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="mailto:ahmadmughees@outlook.com">Let’s talk <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="button" href="https://www.linkedin.com/in/ahmadmughees" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="portrait-card">
+        <img src="assets/mughees.jpg" alt="Portrait of Mughees Ahmad" width="600" height="675">
+        <figcaption class="portrait-caption">
+          <strong>Research-minded. Production-focused.</strong>
+          <span>Toronto, ON</span>
+        </figcaption>
+      </figure>
+    </section>
 
-	div.bio > div.right > div.line.office{
-		padding:5px 0;
-	}
+    <section class="section" aria-labelledby="impact-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Outcomes</p>
+            <h2 id="impact-title">Built for measurable impact.</h2>
+          </div>
+          <p class="section-intro">I connect computer vision research with reliable systems that make a difference on the factory floor.</p>
+        </div>
+        <div class="impact-grid">
+          <article class="impact-card">
+            <span class="impact-number">$300k</span>
+            <p>Annual cloud cost savings after moving inference to an edge-cloud pipeline</p>
+          </article>
+          <article class="impact-card">
+            <span class="impact-number">0.2 sec</span>
+            <p>Inference turnaround, reduced from a six-minute cloud workflow</p>
+          </article>
+          <article class="impact-card">
+            <span class="impact-number">98.6%</span>
+            <p>Cycle accuracy for a YOLOv8-based manufacturing solution</p>
+          </article>
+          <article class="impact-card">
+            <span class="impact-number">5+ years</span>
+            <p>Building and deploying machine learning and computer vision systems</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-</style>
-<!-- quick link and intro -->
-<style type="text/css">
-div.quickLink{
-	min-height:70px;
-}
-div.quickLink > .block{
-	display:block;
-	float:left;
-	padding:10px 0px;
-	text-align:center;
-	border:1px silver solid;
-	border-radius:5px;
-	box-shadow:2px 2px 1px silver;
-	width:140px;
-	margin-right:50px;
-	margin-top:20px;
-	cursor:pointer;
-}
-</style>
-<!-- research and education -->
-<style type="text/css">
-div.research > ul > li > span.title,div.research > ul > li > div.time,
-div.education > ul > li > span.title,div.education > ul > li > div.time,
-div.pro > ul > li > span.title{
-	font-weight:bold;
-	font-size:1.1em;
-}
-div.research > ul > li > div.info,
-div.education > ul > li > div.info,
-div.pro > ul > li > div.info{
-	padding-left:20px;
-	word-wrap:break-word;
-}
-</style>
-<!-- publications -->
-<style type="text/css">
-div.publications > ol > li{
-	padding-bottom: 30px;
-}
-div.publications > ol > li > span.title{
-	font-weight:bold;
-	font-size:1.2em;
-}
-div.publications > ol > li > div.info{
-	padding-left:20px;
-	word-wrap:break-word;
-}
-div.publications > ol > li > div.info.italic{
-	font-style: italic;
-}
-div.publications div.imgblock{
-	float:left;
-	height:180px;
-	width:300px;
-	padding:10px;
-	margin-right:30px;
-	text-align: center;
-}
-div.publications div.imgblock > img{
-	max-width:100%;
-	max-height:100%;
-}
-img.press{
-	height:20px;
-}
-div.bio > div.left > a.quickLink{
-	margin-right:15px;
-	width: 30px;
-}
-div.bio > div.left > a.quickLink > img{
-	width: 30px;
-	height:30px;
-}
-</style>
-<div class="header">
-	<div class="content white-text">
-		Hafiz Mughees Ahmad
-	</div>
-</div>
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Career</p>
+            <h2 id="experience-title">Experience</h2>
+          </div>
+          <p class="section-intro">Developing practical AI for industrial and research environments, from early experiments through production.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">June 2025 — Present<br>Toronto, Ontario</div>
+            <div class="timeline-content">
+              <h3>Senior Machine Learning Engineer</h3>
+              <p class="organization"><a href="https://www.arblabs.com" target="_blank" rel="noopener noreferrer">ARB Labs Inc.</a></p>
+              <ul>
+                <li>Lead development of real-time image segmentation, object detection, and scene-understanding solutions.</li>
+                <li>Develop monocular depth-estimation systems to reduce reliance on dedicated depth sensors and enable 3D environment reconstruction.</li>
+                <li>Design production-grade ML pipelines for edge and cloud deployment, partnering with product and engineering teams to ship customer-facing applications.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">July 2021 — May 2025<br>Windsor, Ontario</div>
+            <div class="timeline-content">
+              <h3>Machine Learning Engineer</h3>
+              <p class="organization"><a href="https://www.ifiveo.com" target="_blank" rel="noopener noreferrer">IFIVEO Canada Inc.</a></p>
+              <ul>
+                <li>Proposed and migrated cloud inference to an edge-cloud pipeline, saving $300k annually and reducing latency from six minutes to 0.2 seconds.</li>
+                <li>Built a YOLOv8-based steps-in-cycle solution achieving 98.6% cycle accuracy; applied YOLOv3 and photogrammetry to track object movement in 3D.</li>
+                <li>Deployed ActionFormer for real-time video classification and built monitoring, logging, AWS Lambda deployment, and local RTSP video-streaming systems.</li>
+                <li>Mentored junior engineers and collaborated across MLOps, web development, and data teams.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">February 2020 — April 2021<br>Istanbul, Turkey</div>
+            <div class="timeline-content">
+              <h3>Research Associate</h3>
+              <p class="organization"><a href="https://sens.medipol.edu.tr/visionai/" target="_blank" rel="noopener noreferrer">Computer Vision and Artificial Intelligence Lab · Istanbul Medipol University</a></p>
+              <ul>
+                <li>Implemented super-resolution methods for satellite imagery and worked on multi-view-reference video super-resolution.</li>
+                <li>Supported Python programming and data science courses as a teaching assistant.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">February 2016 — January 2020<br>Islamabad, Pakistan</div>
+            <div class="timeline-content">
+              <h3>Research Associate / Lecturer</h3>
+              <p class="organization"><a href="http://www.ist.edu.pk/iVision" target="_blank" rel="noopener noreferrer">iVision Lab · Institute of Space Technology</a></p>
+              <ul>
+                <li>Developed deep learning models for aerial crop-health monitoring, achieving 95% accuracy on rare classes in highly imbalanced datasets.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Selected work</p>
+            <h2 id="projects-title">Projects with a purpose.</h2>
+          </div>
+          <p class="section-intro">Open research, practical computer vision, and tools that make model development more useful.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-meta">
+              <span class="project-type">Research · 2025</span>
+              <div class="project-links">
+                <a href="https://github.com/ahmadmughees/layermix" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://arxiv.org/abs/2501.04861" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+              </div>
+            </div>
+            <h3>LayerMix</h3>
+            <p>A data-augmentation pipeline that mixes fractals with original images to improve robustness. Reported a 19.3% accuracy increase on original data and 5.2% on corrupted data.</p>
+            <div class="tags"><span class="tag">Robust learning</span><span class="tag">Data augmentation</span><span class="tag">Open source</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-meta">
+              <span class="project-type">Dataset · 2024</span>
+              <div class="project-links">
+                <a href="https://github.com/ahmadmughees/sh17" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://www.kaggle.com/datasets/mugheesahmad/sh17-dataset-for-ppe-detection/data" target="_blank" rel="noopener noreferrer">Dataset ↗</a>
+              </div>
+            </div>
+            <h3>SH17: Human Safety &amp; PPE Detection</h3>
+            <p>An open dataset of 8,099 high-quality manufacturing images across 17 PPE classes. YOLOv8, v9, and v10 models achieved 70.9 mAP@50.</p>
+            <div class="tags"><span class="tag">Computer vision</span><span class="tag">Manufacturing</span><span class="tag">Open dataset</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-meta">
+              <span class="project-type">Developer tool</span>
+              <div class="project-links">
+                <a href="https://github.com/ahmadmughees/yolov8-pytorch" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <h3>YOLOv8 in PyTorch</h3>
+            <p>A minimal, single-file reimplementation of the YOLOv8 model, with PyTorch as the only inference dependency.</p>
+            <div class="tags"><span class="tag">PyTorch</span><span class="tag">Object detection</span><span class="tag">Minimal implementation</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-meta">
+              <span class="project-type">Applied research · 2024</span>
+              <div class="project-links">
+                <a href="https://doi.org/10.3390/automation5040031" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+              </div>
+            </div>
+            <h3>Capacity Constraint Analysis</h3>
+            <p>An end-to-end, non-invasive object-detection framework for bottleneck identification and cycle-time studies. A six-month facility analysis found the bottleneck station operated at 73.1% productivity.</p>
+            <div class="tags"><span class="tag">Smart manufacturing</span><span class="tag">Operations analysis</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<div class="content bio">
-	<!-- bio -->
-	<div class="left">
-		<img class='me' src="assets/mughees.jpg"></img>
-		<br/>
-		<a class="quickLink" href="https://scholar.google.com/citations?user=uZSLvBIAAAAJ&hl=en">
-			<img class='scholar' style="" src="assets/googlescholar.png"></img>
-		</a>
-		<a class="quickLink" href="https://github.com/mugheesahmad">
-			<img class='github' style="" src="assets/github.png"></img>
-		</a>
-		<a class="quickLink" href="https://twitter.com/">
-			<img class='twitter' style="" src="assets/twitter.png"></img>
-		</a>
-		<a class="quickLink" href="https://www.youtube.com/">
-			<img class='youtube' style="height:20px" title="My Youtube channel" src="assets/yt.png"></img>
-		</a>
-		<a class="quickLink" href="">
-			<img class='paperspace' style="height:25px" title="Paperspace Author Page" src="assets/paperspace.png"></img>
-		</a>
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Research</p>
+            <h2 id="publications-title">Selected publications</h2>
+          </div>
+          <p class="section-intro">Peer-reviewed work spanning robust learning, industrial vision, safety, and remote sensing.</p>
+        </div>
+        <ol class="publication-list">
+          <li class="publication">
+            <span class="publication-year">2025</span>
+            <div><h3><a href="https://doi.org/10.1016/j.patcog.2025.112332" target="_blank" rel="noopener noreferrer">LayerMix: Enhanced Data Augmentation for Robust Deep Learning</a></h3><p>Ahmad HM, Morle D, Rahimi A · Pattern Recognition</p></div>
+          </li>
+          <li class="publication">
+            <span class="publication-year">2025</span>
+            <div><h3><a href="https://doi.org/10.3390/jimaging11010017" target="_blank" rel="noopener noreferrer">Self-supervised Learning for Assembly Line Action Recognition</a></h3><p>Indris C, Ibrahim F, Ibrahem I, Huo J, Ahmad HM, et al. · Journal of Imaging</p></div>
+          </li>
+          <li class="publication">
+            <span class="publication-year">2024</span>
+            <div><h3><a href="https://doi.org/10.1016/j.jnlssr.2024.09.002" target="_blank" rel="noopener noreferrer">SH17: A Dataset for Human Safety and PPE Detection in Manufacturing Industry</a></h3><p>Ahmad HM, Rahimi A · Journal of Safety Science and Resilience</p></div>
+          </li>
+          <li class="publication">
+            <span class="publication-year">2024</span>
+            <div><h3><a href="https://doi.org/10.3390/automation5040031" target="_blank" rel="noopener noreferrer">Capacity Constraint Analysis Using Object Detection for Smart Manufacturing</a></h3><p>Ahmad HM, Rahimi A, Hayat K · Automation</p></div>
+          </li>
+          <li class="publication">
+            <span class="publication-year">2022</span>
+            <div><h3><a href="https://doi.org/10.1080/2150704X.2022.2136019" target="_blank" rel="noopener noreferrer">Super-resolution of Sentinel-2 Images Using Wasserstein GAN</a></h3><p>Latif H, Ghuffar S, Ahmad HM · Remote Sensing Letters</p></div>
+          </li>
+          <li class="publication">
+            <span class="publication-year">2022</span>
+            <div><h3><a href="https://doi.org/10.1016/j.jmsy.2022.06.011" target="_blank" rel="noopener noreferrer">Deep Learning Methods for Object Detection in Smart Manufacturing: A Survey</a></h3><p>Ahmad HM, Rahimi A · Journal of Manufacturing Systems</p></div>
+          </li>
+          <li class="publication">
+            <span class="publication-year">2021</span>
+            <div><h3><a href="https://doi.org/10.1109/HPCC-DSS-SmartCity-DependSys53884.2021.00196" target="_blank" rel="noopener noreferrer">Deep Learning Transforming the Manufacturing Industry: A Case Study</a></h3><p>Ahmad HM, Rahimi A, Hayat K · IEEE DSS</p></div>
+          </li>
+          <li class="publication">
+            <span class="publication-year">2020</span>
+            <div><h3><a href="https://doi.org/10.3390/ijgi9100560" target="_blank" rel="noopener noreferrer">Glacial Lakes Mapping Using Multi-satellite PlanetScope Imagery and Deep Learning</a></h3><p>Qayyum N, Ghuffar S, Ahmad HM, et al. · ISPRS International Journal of Geo-Information</p></div>
+          </li>
+        </ol>
+        <p><a href="https://scholar.google.com/citations?user=uZSLvBIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">See my full publication list on Google Scholar ↗</a></p>
+      </div>
+    </section>
 
-	</div>
-	<div class="right">
-		<div class="line name">
-			<span class="name">Mughees Ahmad</span>
-		</div>
-		<div class="line school">
-			Research Associate
-		</div>
-		<div class="line school">
-			<a href="https://scholar.google.com/citations?user=uZSLvBIAAAAJ&hl=en/">Google Scholar</a>
-		</div>
-		<br/>
-		<div class="line office">
-			Email: ahmadmughees [at] outlook [dot] com
-		</div>
-	</div>
-</div>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Background</p>
+            <h2 id="about-title">Education &amp; toolkit</h2>
+          </div>
+          <p class="section-intro">A Ph.D. foundation in machine learning paired with hands-on engineering across the ML lifecycle.</p>
+        </div>
+        <div class="education-grid">
+          <article class="education-card">
+            <h3>Ph.D. in Machine Learning</h3>
+            <p class="organization">University of Windsor</p>
+            <p class="education-date">May 2021 — April 2025 · Windsor, Ontario</p>
+          </article>
+          <article class="education-card">
+            <h3>M.A.Sc. in Electrical Engineering</h3>
+            <p class="organization">Institute of Space Technology</p>
+            <p class="education-date">September 2016 — November 2018 · Islamabad, Pakistan</p>
+          </article>
+          <article class="education-card">
+            <h3>B.Sc. in Electrical Engineering</h3>
+            <p class="organization">Institute of Space Technology</p>
+            <p class="education-date">September 2011 — August 2015 · Islamabad, Pakistan</p>
+          </article>
+        </div>
+        <div class="skills-wrap skills-wrap--spaced">
+          <article class="skill-group">
+            <h3>Machine learning &amp; vision</h3>
+            <p>PyTorch, TensorFlow/Keras, OpenCV, scikit-learn, NumPy, Matplotlib, object detection, segmentation, action recognition</p>
+          </article>
+          <article class="skill-group">
+            <h3>Cloud &amp; deployment</h3>
+            <p>AWS, S3, EC2, Lambda, Kinesis, Redshift, RDS, DynamoDB, Boto3, Docker, CI/CD, edge AI</p>
+          </article>
+          <article class="skill-group">
+            <h3>Engineering</h3>
+            <p>Python, MATLAB, SQL, Git, GitHub, PyInstaller, JIRA, Agile, Scrum, Kanban</p>
+          </article>
+          <article class="skill-group">
+            <h3>Awards &amp; honors</h3>
+            <ul class="awards">
+              <li>Golden Key Student Excellence Award · 2024</li>
+              <li>IEEE 3-Minute Thesis runner-up · 2023</li>
+              <li>MITACS Accelerate Fellow · 2023–2025</li>
+              <li>Graduate Entrance Scholarship · 2021–2025</li>
+              <li>Cum Laude · 2018</li>
+            </ul>
+          </article>
+        </div>
+        <p class="dissertation">
+          Dissertation: <a href="https://www.proquest.com/openview/7273e9d922f5b15f0aa6e3a7410e101d/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y" target="_blank" rel="noopener noreferrer">Advancing Industrial Monitoring with Deep Learning: Bottleneck Analysis to Safety Compliance ↗</a>
+        </p>
+      </div>
+    </section>
 
-<div class="content quickLink">
-	<a class="block" href="#publications">Publications</a>
-	<a class="block" href="#research">Research</a>
-	<a class="block" href="https://github.com/mugheesahmad" target="_blank">Code</a>
-	<a class="block" href="#teaching">Talks</a>
-</div>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <p class="section-kicker">Contact</p>
+            <h2 id="contact-title">Let’s build something useful.</h2>
+            <p>Interested in applied machine learning, computer vision, or a challenging problem in industrial AI? I’d be glad to hear from you.</p>
+          </div>
+          <a class="button" href="mailto:ahmadmughees@outlook.com">ahmadmughees@outlook.com <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<div class="content intro">
-	<div class='title'>Introduction</div>
-	Greetings! I am research associate at CCV lab at Istanbul Medipol University, Turkey and trying to solve the inverse problem in the videos. <br/>
-	My research interests include Single Image Super Resolution, Video Super resolution and their application in the Remote Sensing and Aerial Imagery. <br/>
-	
-</div>
-
-<div class="content news">
-	<a name="news"></a>
-	<div class="title">News</div>
-	<ul>
-		<li>[10/2020] Journal paper titled as <a href="https://www.mdpi.com/2220-9964/9/10/560/htm">Glacial Lakes Mapping Using Multi Satellite PlanetScope Imagery and Deep Learning</a> published at ISPRS International Journal of Geo-Information</li>
-
-	</ul>
-</div>
-
-
-
-<div class="footer footer2">
-	<div class="content white-text">
-		Created and designed by <a style="color:white" href="https://junweiliang.me">Junwei Liang</a> in CMU and Diganta Misra. Modified by Mughees.
-	</div>
-</div>
-
+  <footer class="site-footer container">
+    <span>© 2026 Mughees Ahmad · Toronto, Ontario</span>
+    <nav class="footer-links" aria-label="Social links">
+      <a href="https://github.com/ahmadmughees" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/ahmadmughees" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=uZSLvBIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      <a href="mailto:ahmadmughees@outlook.com">Email</a>
+    </nav>
+  </footer>
 </body>
 </html>
